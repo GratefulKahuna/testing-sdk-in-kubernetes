@@ -6,19 +6,31 @@ Local deployment of the [gh-actions-scheduling](https://github.com/SSE-carbon-aw
 
 ## Prerequisites
 
-### 1. Install Minikube (MacOS)
+### 1. Install Minikube
 
+**Windows**
+
+Install Minikube using the guide [here](https://minikube.sigs.k8s.io/docs/start/?arch=%2Fwindows%2Fx86-64%2Fstable%2F.exe+download)
+
+
+**MacOS**
 ```bash
 brew install minikube
 ```
 
-### 2. Install kubectl (MacOS)
+### 2. Install kubectl 
+
+**Windows**
+
+Install Kubectl using the guide [here](https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/)
+
+**MacOS**
 
 ```bash
 brew install kubectl
 ```
 ### 3. Open Docker
-Make sure to have Docker open before starting the Minikube
+Make sure to have [Docker](https://www.docker.com/products/docker-desktop/) installed and open before starting the Minikube
 
 ### 4. Start Minikube
 
