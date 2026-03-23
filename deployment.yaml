@@ -1,0 +1,63 @@
+# deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scheduler-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scheduler-app
+  template:
+    metadata:
+      labels:
+        app: scheduler-app
+    spec:
+      initContainers:
+      - name: git-clone
+        image: alpine/git
+        env:
+        - name: GITHUB_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: github-token
+              key: token
+        command:
+        - /bin/sh
+        - -c
+        - |
+          git clone --branch scheduler https://GratefulKahuna:${GITHUB_TOKEN}@github.com/SSE-carbon-aware-scheduling/gh-actions-scheduling.git /workspace
+        volumeMounts:
+        - name: workspace
+          mountPath: /workspace
+      containers:
+      - name: runner
+        image: python:3.11-slim
+        workingDir: /workspace
+        command:
+        - /bin/sh
+        - -c
+        - |
+          pip install -r requirements.txt && \
+          cd openapi && pip install . && cd .. && \
+          python app.py
+        ports:
+        - containerPort: 5000
+        volumeMounts:
+        - name: workspace
+          mountPath: /workspace
+      volumes:
+      - name: workspace
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: scheduler-service
+spec:
+  selector:
+    app: scheduler-app
+  ports:
+  - port: 5000
+    targetPort: 5000
+  type: NodePort
