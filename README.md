@@ -51,7 +51,8 @@ The repo is private, so you need a PAT to clone it.
 
 ```bash
 kubectl create secret generic github-token \
-  --from-literal=token=ghp_yourTokenHere
+  --from-literal=token=ghp_yourTokenHere \
+  --from-literal=username=your-github-username
 ```
 
 Verify it was created:

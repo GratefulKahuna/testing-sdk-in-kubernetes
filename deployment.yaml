@@ -22,11 +22,18 @@ spec:
             secretKeyRef:
               name: github-token
               key: token
+        - name: GITHUB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: github-token
+              key: username
         command:
         - /bin/sh
         - -c
         - |
-          git clone --branch scheduler https://GratefulKahuna:${GITHUB_TOKEN}@github.com/SSE-carbon-aware-scheduling/gh-actions-scheduling.git /workspace
+          git clone --branch scheduler \
+            https://${GITHUB_USERNAME}:${GITHUB_TOKEN}@github.com/SSE-carbon-aware-scheduling/gh-actions-scheduling.git \
+            /workspace
         volumeMounts:
         - name: workspace
           mountPath: /workspace
@@ -40,7 +47,7 @@ spec:
         - |
           pip install -r requirements.txt && \
           cd openapi && pip install . && cd .. && \
-          python app.py
+          flask run --host=0.0.0.0 --port=5000
         ports:
         - containerPort: 5000
         volumeMounts:
